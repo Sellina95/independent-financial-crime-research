@@ -26,6 +26,8 @@ The reconstructed route shows existing USDC and assets obtained through memecoin
 
 ## 02. Incident Scale and Market Activity
 
+![Incident Exposure](figures/incident-exposure.png)
+
 INCIDENT EXPOSURE
 
 Observed Arbitrum USDC inflow
@@ -63,6 +65,8 @@ On the incident date, the wallet's trading direction shifted from buying to conc
 Observed USDC inflows and BTC balances are not confirmed incident losses. The final consolidated balance includes additional inputs.
 
 ## 03. Fund Movement Patterns
+
+![Cross Chain Flow](figures/cross-chain-flow.png)
 
 CROSS-CHAIN FUND FLOW OVERVIEW
 
@@ -140,6 +144,8 @@ Asset distribution, intermediary routing, cross-chain movement and asset convers
 
 ## 04. Trading Behavior Analysis — How did activity differ from the baseline?
 
+![Trading Behavior](figures/trading-behavior.png)
+
 The Solana wallet associated with Ansem belongs to the trading context of multiple tokens, with DEX activity, asset transfers and account-related events. Aggregate transfer-event counts alone do not capture changes in trading behavior. This analysis separates ledger events from DEX activity and compares trading direction and frequency on the incident date with the preceding seven days.
 
 Seven days before the incident
@@ -175,6 +181,10 @@ The distinguishing feature was not simply higher activity: the change in trading
 Source: Bitquery MCP trader_profile DEX activity counts; distinct from all transfer events or unique transaction signatures.
 
 ## 05. Solana — Initial Fund Movements and Trading Patterns
+
+![Solana Initial Movements](figures/solana-initial-movements.png)
+
+![Solana Repeated Transfers](figures/solana-repeated-transfers.png)
 
 On November 24, 2026, at 06:46:32 UTC, 515,278.644795 USDC moved from the subject wallet to an external address. Seven seconds later, 404.668859642 SOL was sent to the same recipient. Subsequent observations include intermediary USDC transfers, concentrated DEX activity and Relay deposits.
 
@@ -266,6 +276,8 @@ Repeated transfers formed three temporal clusters of five, five and two transact
 
 ## 06. Relay — Cross-Chain Fund Movement
 
+![Relay Settlement](figures/relay-settlement.png)
+
 In the studied route, Relay connects assets deposited on Solana with USDC payouts on Arbitrum. The study links source and destination transactions to identify where assets crossed network boundaries.
 
 Solana deposit
@@ -289,6 +301,8 @@ Destination network
 Solana deposit records and Arbitrum payout records reside on separate ledgers. The research methodology details the reconciliation of order identifiers and transaction hashes.
 
 ## 07. Arbitrum — USDC Aggregation and Distribution
+
+![Arbitrum Payouts](figures/arbitrum-payouts.png)
 
 USDC inflows and outflows were reconstructed around the following Arbitrum address.
 
@@ -486,6 +500,8 @@ The entire final balance is therefore not attributed to direct losses in the Ans
 
 ## 11. Research & Verification
 
+![Verification Coverage](figures/verification-coverage.png)
+
 This study reconstructs publicly reported fund movements using blockchain records and evaluates reproducibility through distinct data sources and verification methods.
 
 This study used [Bitquery MCP](https://bitquery.io/) as its primary data collection tool to analyze publicly available blockchain transaction records independently. Prior investigations by [Bitquery](https://bitquery.io/investigations/ansem-solana-wallet-drain) and [PublicAML](https://publicaml.org/ansem-wallet-drain/) served as comparison material. Own observations are distinguished from external reporting.
@@ -608,6 +624,8 @@ The available records support reconstruction of the studied fund routes and cros
 The Arbitrum-to-Bitcoin follow-up was conducted after reviewing PublicAML's report. It is therefore a replication and verification exercise rather than a blind destination-discovery test.
 
 ## 13. Conclusion
+
+![Conclusion Metrics](figures/conclusion-metrics.png)
 
 The study reconstructed changes in the trading behavior of the Ansem-associated wallet and fund movements across three networks on and after November 24, 2026.
 
