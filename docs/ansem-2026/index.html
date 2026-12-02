@@ -1,11 +1,213 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Ansem Wallet Incident — Research Report</title><style>:root{color-scheme:dark;--bg:#11161d;--panel:#1b232e;--gold:#dfb578;--blue:#84a9c6;--green:#95d2b5;--ink:#edf2f6;--muted:#a3b3c5;--line:#354352}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}header{border-bottom:1px solid var(--line);padding:60px 0 36px;background:linear-gradient(135deg,#1a2635,#11161d 65%)}.wrap{max-width:1120px;margin:auto;padding:0 28px}.eyebrow,small,.muted,em{color:var(--muted);font-size:13px}.eyebrow{letter-spacing:2.4px;color:var(--gold);font-weight:700}h1{font-size:clamp(36px,6vw,70px);letter-spacing:-2px;line-height:1.1;margin:18px 0}header p{margin:6px 0}.subtitle{font-size:21px;color:var(--muted)}.draft{color:var(--gold);font-size:12px;letter-spacing:1px}nav{position:sticky;top:0;z-index:10;background:#11161df5;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}nav a{display:inline-block;padding:12px 13px;font-size:13px}main{padding-bottom:70px}section{padding:38px 0;border-bottom:1px solid var(--line);scroll-margin-top:65px}.section-title{display:flex;gap:14px;align-items:baseline;margin-bottom:20px}.section-title span{color:var(--gold);font-size:14px;letter-spacing:1px}h2{font-size:26px;line-height:1.35;margin:0}h3{font-size:20px;margin:24px 0 10px}h4{margin:0;font-size:17px}p{margin:12px 0;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--ink)}.metric:hover{border-color:var(--gold);text-decoration:none}.metric strong,.behavior strong{display:block;color:var(--gold);font-size:32px;font-weight:700;line-height:1.4}.metric p{font-size:14px;margin:6px 0}.metric em{font-style:normal;font-size:12px}.diagram,.map-panel,.behavior{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0}.diagram svg{width:100%;height:auto;min-width:660px}.diagram{overflow:auto}.diagram small{color:var(--gold);letter-spacing:1.5px}.cases{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cases article{display:flex;gap:18px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.cases article strong{color:var(--gold);font-size:24px}.cases p{font-size:14px;margin:4px 0}.note{font-size:14px;color:var(--muted);border-left:2px solid var(--gold);padding-left:13px}.map-panel{text-align:center;padding:38px 20px}.mapicon{font-size:32px;letter-spacing:8px;color:var(--blue)}.btn{display:inline-block;background:#293b4b;border:1px solid #69839b;border-radius:7px;padding:12px 22px;color:var(--gold);font-weight:600}.picker{display:inline-block;color:var(--muted);font-size:13px}.picker input{display:block;margin:auto}.behavior{display:grid;grid-template-columns:1fr 1fr;gap:24px}.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;display:table}th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}th{color:var(--gold);background:var(--panel)}tr:nth-child(even){background:#18212b}pre{background:#0d141c;border:1px solid var(--line);padding:16px;overflow:auto;border-radius:8px}code{font-size:.9em;color:var(--green)}footer{padding:24px;color:var(--muted);font-size:13px}@media(max-width:700px){.wrap{padding:0 18px}.metrics,.cases{grid-template-columns:1fr 1fr}.metric{padding:14px}.metric strong{font-size:25px}.cases{grid-template-columns:1fr}.behavior{grid-template-columns:1fr}table{display:block;overflow:auto}header{padding:35px 0}.subtitle{font-size:17px}h2{font-size:22px}}@media print{nav,.picker,.btn{display:none}body{background:white;color:black}section{break-inside:avoid}.metric,.diagram,.map-panel,.cases article{background:#eee;color:#111}.muted,small,em{color:#444}}
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Ansem Wallet Incident — November 2026</title><style>:root{color-scheme:dark;--bg:#11161d;--panel:#1b232e;--gold:#dfb578;--blue:#84a9c6;--green:#95d2b5;--ink:#edf2f6;--muted:#a3b3c5;--line:#354352}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}header{border-bottom:1px solid var(--line);padding:60px 0 36px;background:linear-gradient(135deg,#1a2635,#11161d 65%)}.wrap{max-width:1120px;margin:auto;padding:0 28px}.eyebrow,small,.muted,em{color:var(--muted);font-size:13px}.eyebrow{letter-spacing:2.4px;color:var(--gold);font-weight:700}h1{font-size:clamp(36px,6vw,70px);letter-spacing:-2px;line-height:1.1;margin:18px 0}header p{margin:6px 0}.subtitle{font-size:21px;color:var(--muted)}.draft{color:var(--gold);font-size:12px;letter-spacing:1px}nav{position:sticky;top:0;z-index:10;background:#11161df5;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}nav a{display:inline-block;padding:12px 13px;font-size:13px}main{padding-bottom:70px}section{padding:38px 0;border-bottom:1px solid var(--line);scroll-margin-top:65px}.section-title{display:flex;gap:14px;align-items:baseline;margin-bottom:20px}.section-title span{color:var(--gold);font-size:14px;letter-spacing:1px}h2{font-size:26px;line-height:1.35;margin:0}h3{font-size:20px;margin:24px 0 10px}h4{margin:0;font-size:17px}p{margin:12px 0;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--ink)}.metric:hover{border-color:var(--gold);text-decoration:none}.metric strong,.behavior strong{display:block;color:var(--gold);font-size:32px;font-weight:700;line-height:1.4}.metric p{font-size:14px;margin:6px 0}.metric em{font-style:normal;font-size:12px}.diagram,.map-panel,.behavior{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0}.diagram svg{width:100%;height:auto;min-width:660px}.diagram{overflow:auto}.diagram small{color:var(--gold);letter-spacing:1.5px}.cases{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cases article{display:flex;gap:18px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.cases article strong{color:var(--gold);font-size:24px}.cases p{font-size:14px;margin:4px 0}.note{font-size:14px;color:var(--muted);border-left:2px solid var(--gold);padding-left:13px}.map-panel{text-align:center;padding:38px 20px}.mapicon{font-size:32px;letter-spacing:8px;color:var(--blue)}.btn{display:inline-block;background:#293b4b;border:1px solid #69839b;border-radius:7px;padding:12px 22px;color:var(--gold);font-weight:600}.picker{display:inline-block;color:var(--muted);font-size:13px}.picker input{display:block;margin:auto}.behavior{display:grid;grid-template-columns:1fr 1fr;gap:24px}.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;display:table}th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}th{color:var(--gold);background:var(--panel)}tr:nth-child(even){background:#18212b}pre{background:#0d141c;border:1px solid var(--line);padding:16px;overflow:auto;border-radius:8px}code{font-size:.9em;color:var(--green)}footer{padding:24px;color:var(--muted);font-size:13px}@media(max-width:700px){.wrap{padding:0 18px}.metrics,.cases{grid-template-columns:1fr 1fr}.metric{padding:14px}.metric strong{font-size:25px}.cases{grid-template-columns:1fr}.behavior{grid-template-columns:1fr}table{display:block;overflow:auto}header{padding:35px 0}.subtitle{font-size:17px}h2{font-size:22px}}@media print{nav,.picker,.btn{display:none}body{background:white;color:black}section{break-inside:avoid}.metric,.diagram,.map-panel,.cases article{background:#eee;color:#111}.muted,small,em{color:#444}}
 #s13 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#s13 .metric strong{font-size:clamp(19px,3vw,30px);overflow-wrap:anywhere}details{margin:18px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;color:var(--blue)}
 .exposure{background:#151d27;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px);margin:20px 0}.exposure .eyebrow{font-size:13px;letter-spacing:1.4px;margin-bottom:14px}.exposure-main{display:block;color:var(--ink);font-size:clamp(35px,6vw,60px);font-weight:650;line-height:1.25;letter-spacing:-1.4px;margin:5px 0}.exposure-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding:20px 0;margin-top:20px}.exposure-value{display:block;font-weight:650;font-size:clamp(19px,3vw,28px);line-height:1.4;margin:6px 0;overflow-wrap:anywhere}.gold{color:var(--gold)}.green{color:var(--green)}.exposure-market{border-top:1px solid var(--line);padding-top:24px}.exposure-market h3{margin:6px 0}.exposure-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.sell-value{font-size:36px;color:#df9999}.exposure-detail{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0}.exposure-detail:first-of-type{margin-top:15px}.movement-list article{display:grid;grid-template-columns:180px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:16px 0}.movement-list article:last-child{border-bottom:0}.movement-list time{color:var(--blue);font-variant-numeric:tabular-nums;font-size:14px}.movement-list h3{margin:0;color:var(--gold);font-size:19px}.movement-list p{margin:4px 0;font-size:14px}.protocols{display:flex;flex-wrap:wrap;gap:8px}.protocols span{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 12px;font-size:14px}.repeat-stats{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0;margin-top:0}.repeat-stats strong{display:block;color:var(--gold);font-size:clamp(20px,3vw,29px)}@media(max-width:600px){.exposure-split{gap:12px}.movement-list article{grid-template-columns:1fr;gap:3px}.repeat-stats{grid-template-columns:1fr}.exposure-row{flex-wrap:wrap}}
 
 .flow-overview{padding:22px 22px 12px;background:linear-gradient(145deg,#1b2530,#151d27)}.flow-overview svg{display:block;margin-top:14px;min-width:760px}.flow-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}.flow-legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px}.flow-legend span{display:inline-flex;align-items:center;gap:5px}.flow-legend i{width:19px;border-top:2px solid var(--blue)}.flow-legend .dash{border-top-style:dashed}.flow-legend .btc{border-color:var(--green)}.flow-link{font-size:13px;font-weight:650;color:var(--gold);border:1px solid #64798c;border-radius:6px;padding:6px 13px;white-space:nowrap}.flow-link:hover{background:#293b4b;text-decoration:none}.flow-caption{font-size:12px;margin:8px 0}.flow-picker{margin:4px 0;padding:0;border:0;font-size:12px}.flow-picker summary{color:var(--muted)}.flow-picker p{margin:4px 0}@media(max-width:600px){.flow-overview{padding:14px}.flow-foot{gap:8px}.flow-legend{gap:8px}}
-</style></head><body><header><div class="wrap"><div class="eyebrow">INDEPENDENT FINANCIAL CRIME RESEARCH</div><h1>Ansem Wallet Incident</h1><p class="subtitle">Cross-Chain Fund Flow Reconstruction &amp; Behavioral Analysis</p><p>November 24–25, 2026 · Solana → Arbitrum → Bitcoin</p><p class="draft">RESEARCH AS OF DEC 02, 2026</p></div></header><nav><div class="wrap"><a href="#s01">01 Incident Overview</a><a href="#s02">02 Incident Scale</a><a href="#s03">03 Fund Movement Patterns</a><a href="#s04">04 Trading Behavior Analysis</a><a href="#s05">05 Solana — Initial Fund Movements</a><a href="#s06">06 Relay — Cross-Chain Reconciliation</a><a href="#s07">07 Arbitrum — Aggregation and Distribution</a><a href="#s08">08 Bridgers — Bitcoin Conversion</a><a href="#s09">09 Bitcoin — Final Consolidation</a><a href="#s10">10 Incident Timeline</a><a href="#s11">11 Research &amp; Verification</a><a href="#s12">12 Research Limitations</a><a href="#s13">13 Conclusion</a><a href="#s14">14 References</a></div></nav><main class="wrap"><section id="s01"><div class="section-title"><span>01</span><h2>Incident Overview</h2></div><p>On November 24, 2026, at 09:55 UTC, on-chain analytics account <a href="https://x.com/lookonchain/status/2125166373362102312">Lookonchain reported on X</a> that large-scale token sales and fund movements from a Solana wallet associated with crypto trader Ansem suggested a possible wallet compromise. At the time, approximately 2.15 million USDC was reported to have moved to Arbitrum.</p>
+
+/* Research identity */
+.research-author {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.author-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.author-identity strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.author-role {
+  font-size: 12px;
+  color: var(--muted);
+}
+.author-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.author-links a {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  transition: background .2s;
+}
+.author-links a:hover {
+  background: #293b4b;
+  text-decoration: none;
+}
+.author-links .author-primary {
+  border-color: #91764f;
+  color: var(--gold);
+  background: #dfb5780a;
+}
+
+/* Incident chronology */
+#s10 .incident-timeline {
+  list-style: none;
+  margin: 30px 0;
+  padding: 0;
+}
+#s10 .timeline-event {
+  display: grid;
+  grid-template-columns: 155px 26px minmax(0,1fr);
+  gap: 12px;
+  margin: 0;
+}
+#s10 .timeline-date {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  padding-top: 16px;
+}
+#s10 .timeline-rail {
+  position: relative;
+}
+#s10 .timeline-rail::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 12px;
+  width: 1px;
+  bottom: -23px;
+  background: #796344;
+}
+#s10 .timeline-rail::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 18px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px #dfb57813;
+}
+#s10 .timeline-event:last-child .timeline-rail::before {
+  display: none;
+}
+#s10 .timeline-card {
+  background: linear-gradient(135deg,#1b2530,#161e28);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 18px 22px;
+  margin-bottom: 15px;
+  min-width: 0;
+}
+#s10 .timeline-card h3 {
+  color: var(--ink);
+  font-size: 18px;
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+#s10 .timeline-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+  line-height: 1.65;
+}
+#s10 .timeline-source {
+  color: var(--blue);
+  font-size: 11px;
+}
+@media(max-width:650px) {
+  .research-author {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #s10 .timeline-event {
+    grid-template-columns: 22px minmax(0,1fr);
+    column-gap: 8px;
+    row-gap: 6px;
+  }
+  #s10 .timeline-date {
+    grid-column: 2;
+    padding-top: 4px;
+  }
+  #s10 .timeline-rail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  #s10 .timeline-card {
+    grid-column: 2;
+    padding: 14px;
+  }
+}
+
+
+/* Final report header refinement */
+header h1 {
+  font-size: clamp(25px, 3.4vw, 43px);
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  font-weight: 650;
+  margin: 14px 0;
+}
+header .subtitle {
+  font-size: clamp(15px, 1.8vw, 18px);
+  line-height: 1.5;
+}
+header {
+  padding-top: 42px;
+  padding-bottom: 28px;
+}
+.author-links a.flow-link {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--gold);
+  border: 1px solid #64798c;
+  border-radius: 6px;
+  padding: 6px 13px;
+  white-space: nowrap;
+}
+.author-links a.flow-link:hover {
+  background: #293b4b;
+  text-decoration: none;
+}
+@media(max-width:650px) {
+  header {
+    padding-top: 28px;
+  }
+  header h1 {
+    font-size: 27px;
+  }
+}
+
+</style></head><body><header><div class="wrap"><div class="eyebrow">INDEPENDENT FINANCIAL CRIME RESEARCH</div><h1>Ansem Wallet Incident — November 2026</h1><p class="subtitle">Cross-Chain Fund Flow Reconstruction &amp; Independent On-Chain Verification</p><p>November 24–25, 2026 · Solana → Arbitrum → Bitcoin</p><p class="draft">RESEARCH AS OF DEC 02, 2026</p>
+<div class="research-author">
+  <div class="author-identity">
+    <div class="author-label">RESEARCHER</div>
+    <strong>Seyeon Kim</strong>
+    <div class="author-role">Independent On-Chain Research</div>
+  </div>
+  <div class="author-links">
+  <a class="flow-link" href="map/index.html"
+     target="_blank" rel="noopener noreferrer">
+     Interactive Map ↗
+  </a>
+  <a class="flow-link"
+     href="https://github.com/Sellina95/independent-financial-crime-research/tree/main/publications/ansem-2026"
+     target="_blank" rel="noopener noreferrer">
+     Research &amp; Evidence ↗
+  </a>
+</div>
+</div>
+</div></header><nav><div class="wrap"><a href="#s01">01 Incident Overview</a><a href="#s02">02 Incident Scale</a><a href="#s03">03 Fund Movement Patterns</a><a href="#s04">04 Trading Behavior Analysis</a><a href="#s05">05 Solana — Initial Fund Movements</a><a href="#s06">06 Relay — Cross-Chain Reconciliation</a><a href="#s07">07 Arbitrum — Aggregation and Distribution</a><a href="#s08">08 Bridgers — Bitcoin Conversion</a><a href="#s09">09 Bitcoin — Final Consolidation</a><a href="#s10">10 Incident Timeline</a><a href="#s11">11 Research &amp; Verification</a><a href="#s12">12 Research Limitations</a><a href="#s13">13 Conclusion</a><a href="#s14">14 References</a></div></nav><main class="wrap"><section id="s01"><div class="section-title"><span>01</span><h2>Incident Overview</h2></div><p>On November 24, 2026, at 09:55 UTC, on-chain analytics account <a href="https://x.com/lookonchain/status/2125166373362102312">Lookonchain reported on X</a> that large-scale token sales and fund movements from a Solana wallet associated with crypto trader Ansem suggested a possible wallet compromise. At the time, approximately 2.15 million USDC was reported to have moved to Arbitrum.</p>
 <p>Later that day, <a href="https://www.coindesk.com/markets/2026/11/24/a-wallet-linked-to-popular-crypto-trader-ansem-sold-usd2-million-in-memecoins-as-his-namesake-token-cratered">Ansem stated that his wallet had been compromised</a>. He suspected unauthorized access to his Bullpen trading account, into which he had imported his Solana wallet's private key.</p>
 <p>The reconstructed route shows existing USDC and assets obtained through memecoin sales moving via intermediary addresses and Relay into an aggregation address on Arbitrum. Approximately 2.57 million USDC in Bridgers swap requests corresponded to 42.24 BTC in payouts. Funds from four Bitcoin recipient addresses subsequently converged at a single address.</p>
 <p><strong>This study reconstructs the fund movements from Solana through Arbitrum to Bitcoin and evaluates the supporting transaction records and cross-chain associations.</strong></p>
@@ -277,31 +479,127 @@ minReturnAmount: Minimum return parameter
 </tbody>
 </table>
 <p>The entire final balance is therefore not attributed to direct losses in the Ansem incident.</p>
-</section><section id="s10"><div class="section-title"><span>10</span><h2>Incident Timeline</h2></div><ol>
-<li><p><strong>November 24 — Initial fund movements</strong> — External report and own observations</p>
-<p>Existing USDC began moving to an external address.</p>
-</li>
-<li><p><strong>November 24, morning — Large-scale token sales</strong> — Trading behavior analysis</p>
-<p>Concentrated selling and asset movements differed from the prior observed trading pattern.</p>
-</li>
-<li><p><strong>November 24 — Relay bridge movements</strong>Cross-chain research</p>
-<p>SOL and USDC moved via Relay toward the Arbitrum aggregation address.</p>
-</li>
-<li><p><strong>November 24 — Public incident reporting</strong>Lookonchain · Ansem · CoinDesk</p>
-<p>Unusual activity was reported publicly and Ansem stated that his wallet may have been compromised.</p>
-</li>
-<li><p><strong>November 24, evening — Bridgers swaps</strong>14 Swap events</p>
-<p>Approximately 2.566 million USDC was associated with Bitcoin swap requests.</p>
-</li>
-<li><p><strong>November 24–25 — Bitcoin payouts and consolidation</strong>UTXO tracing</p>
-<p>Funds paid to four BTC recipient addresses converged at one consolidation address.</p>
-</li>
-<li><p><strong>November 27 — PublicAML follow-up report</strong>External investigation</p>
-<p>PublicAML reported the Bitcoin consolidation route and a balance of approximately 43.87 BTC.</p>
-</li>
-<li><p><strong>December 2 — Own follow-up verification</strong>Bitquery MCP · Mempool.space · Python</p>
-<p>Swap events, BTC payout outputs, address-level correspondence and final balance were re-examined.</p>
-</li>
+</section><section id="s10"><div class="section-title"><span>10</span><h2>Incident Timeline</h2></div><ol class="incident-timeline">
+
+    <li class="timeline-event">
+      <div class="timeline-date">
+        November 24
+      </div>
+      <div class="timeline-rail"></div>
+      <article class="timeline-card">
+        <h3>Initial fund movements</h3>
+        <p>Existing USDC began moving to an external address.</p>
+        <div class="timeline-source">
+          External report and own observations
+        </div>
+      </article>
+    </li>
+
+
+    <li class="timeline-event">
+      <div class="timeline-date">
+        November 24, morning
+      </div>
+      <div class="timeline-rail"></div>
+      <article class="timeline-card">
+        <h3>Large-scale token sales</h3>
+        <p>Concentrated selling and asset movements differed from the prior observed trading pattern.</p>
+        <div class="timeline-source">
+          Trading behavior analysis
+        </div>
+      </article>
+    </li>
+
+
+    <li class="timeline-event">
+      <div class="timeline-date">
+        November 24
+      </div>
+      <div class="timeline-rail"></div>
+      <article class="timeline-card">
+        <h3>Relay bridge movements</h3>
+        <p>SOL and USDC moved via Relay toward the Arbitrum aggregation address.</p>
+        <div class="timeline-source">
+          Cross-chain research
+        </div>
+      </article>
+    </li>
+
+
+    <li class="timeline-event">
+      <div class="timeline-date">
+        November 24
+      </div>
+      <div class="timeline-rail"></div>
+      <article class="timeline-card">
+        <h3>Public incident reporting</h3>
+        <p>Unusual activity was reported publicly and Ansem stated that his wallet may have been compromised.</p>
+        <div class="timeline-source">
+          Lookonchain · Ansem · CoinDesk
+        </div>
+      </article>
+    </li>
+
+
+    <li class="timeline-event">
+      <div class="timeline-date">
+        November 24, evening
+      </div>
+      <div class="timeline-rail"></div>
+      <article class="timeline-card">
+        <h3>Bridgers swaps</h3>
+        <p>Approximately 2.566 million USDC was associated with Bitcoin swap requests.</p>
+        <div class="timeline-source">
+          14 Swap events
+        </div>
+      </article>
+    </li>
+
+
+    <li class="timeline-event">
+      <div class="timeline-date">
+        November 24–25
+      </div>
+      <div class="timeline-rail"></div>
+      <article class="timeline-card">
+        <h3>Bitcoin payouts and consolidation</h3>
+        <p>Funds paid to four BTC recipient addresses converged at one consolidation address.</p>
+        <div class="timeline-source">
+          UTXO tracing
+        </div>
+      </article>
+    </li>
+
+
+    <li class="timeline-event">
+      <div class="timeline-date">
+        November 27
+      </div>
+      <div class="timeline-rail"></div>
+      <article class="timeline-card">
+        <h3>PublicAML follow-up report</h3>
+        <p>PublicAML reported the Bitcoin consolidation route and a balance of approximately 43.87 BTC.</p>
+        <div class="timeline-source">
+          External investigation
+        </div>
+      </article>
+    </li>
+
+
+    <li class="timeline-event">
+      <div class="timeline-date">
+        December 2
+      </div>
+      <div class="timeline-rail"></div>
+      <article class="timeline-card">
+        <h3>Own follow-up verification</h3>
+        <p>Swap events, BTC payout outputs, address-level correspondence and final balance were re-examined.</p>
+        <div class="timeline-source">
+          Bitquery MCP · Mempool.space · Python
+        </div>
+      </article>
+    </li>
+
 </ol>
 </section><section id="s11"><div class="section-title"><span>11</span><h2>Research &amp; Verification</h2></div><p>This study reconstructs publicly reported fund movements using blockchain records and evaluates reproducibility through distinct data sources and verification methods.</p>
 <p>This study used <a href="https://bitquery.io/">Bitquery MCP</a> as its primary data collection tool to analyze publicly available blockchain transaction records independently. Prior investigations by <a href="https://bitquery.io/investigations/ansem-solana-wallet-drain">Bitquery</a> and <a href="https://publicaml.org/ansem-wallet-drain/">PublicAML</a> served as comparison material. Own observations are distinguished from external reporting.</p>
