@@ -1,12 +1,12 @@
-# Ansem Wallet Incident
+# Ansem 2026 — Independent On-Chain Investigation
 
 *Cross-Chain Fund Flow Reconstruction & Behavioral Analysis*
 
-**Independent Financial Crime Research**
+**Independent On-Chain Forensic Research | Solana · Arbitrum · Bitcoin | November 2026**
 
-November 24–25, 2026 · Solana → Arbitrum → Bitcoin
+> **Research status:** Published, scope-limited reconstruction. Trading behavior anomalies, cross-chain settlement, and Bitcoin consolidation are documented. Complete incident-fund attribution, beneficial ownership, and individual Bridgers order-to-payout correspondence remain unresolved.
 
-**Research as of December 2, 2026**
+🪙 **[Explore the Interactive Ansem Investigation Map](https://sellina95.github.io/independent-financial-crime-research/ansem-2026/map/)**
 
 ---
 
