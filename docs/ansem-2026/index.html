@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Ansem Wallet Incident — Research Report</title><style>:root{color-scheme:dark;--bg:#11161d;--panel:#1b232e;--gold:#dfb578;--blue:#84a9c6;--green:#95d2b5;--ink:#edf2f6;--muted:#a3b3c5;--line:#354352}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}header{border-bottom:1px solid var(--line);padding:60px 0 36px;background:linear-gradient(135deg,#1a2635,#11161d 65%)}.wrap{max-width:1120px;margin:auto;padding:0 28px}.eyebrow,small,.muted,em{color:var(--muted);font-size:13px}.eyebrow{letter-spacing:2.4px;color:var(--gold);font-weight:700}h1{font-size:clamp(36px,6vw,70px);letter-spacing:-2px;line-height:1.1;margin:18px 0}header p{margin:6px 0}.subtitle{font-size:21px;color:var(--muted)}.draft{color:var(--gold);font-size:12px;letter-spacing:1px}nav{position:sticky;top:0;z-index:10;background:#11161df5;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}nav a{display:inline-block;padding:12px 13px;font-size:13px}main{padding-bottom:70px}section{padding:38px 0;border-bottom:1px solid var(--line);scroll-margin-top:65px}.section-title{display:flex;gap:14px;align-items:baseline;margin-bottom:20px}.section-title span{color:var(--gold);font-size:14px;letter-spacing:1px}h2{font-size:26px;line-height:1.35;margin:0}h3{font-size:20px;margin:24px 0 10px}h4{margin:0;font-size:17px}p{margin:12px 0;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--ink)}.metric:hover{border-color:var(--gold);text-decoration:none}.metric strong,.behavior strong{display:block;color:var(--gold);font-size:32px;font-weight:700;line-height:1.4}.metric p{font-size:14px;margin:6px 0}.metric em{font-style:normal;font-size:12px}.diagram,.map-panel,.behavior{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0}.diagram svg{width:100%;height:auto;min-width:660px}.diagram{overflow:auto}.diagram small{color:var(--gold);letter-spacing:1.5px}.cases{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cases article{display:flex;gap:18px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.cases article strong{color:var(--gold);font-size:24px}.cases p{font-size:14px;margin:4px 0}.note{font-size:14px;color:var(--muted);border-left:2px solid var(--gold);padding-left:13px}.map-panel{text-align:center;padding:38px 20px}.mapicon{font-size:32px;letter-spacing:8px;color:var(--blue)}.btn{display:inline-block;background:#293b4b;border:1px solid #69839b;border-radius:7px;padding:12px 22px;color:var(--gold);font-weight:600}.picker{display:inline-block;color:var(--muted);font-size:13px}.picker input{display:block;margin:auto}.behavior{display:grid;grid-template-columns:1fr 1fr;gap:24px}.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;display:table}th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}th{color:var(--gold);background:var(--panel)}tr:nth-child(even){background:#18212b}pre{background:#0d141c;border:1px solid var(--line);padding:16px;overflow:auto;border-radius:8px}code{font-size:.9em;color:var(--green)}footer{padding:24px;color:var(--muted);font-size:13px}@media(max-width:700px){.wrap{padding:0 18px}.metrics,.cases{grid-template-columns:1fr 1fr}.metric{padding:14px}.metric strong{font-size:25px}.cases{grid-template-columns:1fr}.behavior{grid-template-columns:1fr}table{display:block;overflow:auto}header{padding:35px 0}.subtitle{font-size:17px}h2{font-size:22px}}@media print{nav,.picker,.btn{display:none}body{background:white;color:black}section{break-inside:avoid}.metric,.diagram,.map-panel,.cases article{background:#eee;color:#111}.muted,small,em{color:#444}}
+#s13 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#s13 .metric strong{font-size:clamp(19px,3vw,30px);overflow-wrap:anywhere}details{margin:18px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;color:var(--blue)}
+.exposure{background:#151d27;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px);margin:20px 0}.exposure .eyebrow{font-size:13px;letter-spacing:1.4px;margin-bottom:14px}.exposure-main{display:block;color:var(--ink);font-size:clamp(35px,6vw,60px);font-weight:650;line-height:1.25;letter-spacing:-1.4px;margin:5px 0}.exposure-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding:20px 0;margin-top:20px}.exposure-value{display:block;font-weight:650;font-size:clamp(19px,3vw,28px);line-height:1.4;margin:6px 0;overflow-wrap:anywhere}.gold{color:var(--gold)}.green{color:var(--green)}.exposure-market{border-top:1px solid var(--line);padding-top:24px}.exposure-market h3{margin:6px 0}.exposure-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.sell-value{font-size:36px;color:#df9999}.exposure-detail{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0}.exposure-detail:first-of-type{margin-top:15px}.movement-list article{display:grid;grid-template-columns:180px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:16px 0}.movement-list article:last-child{border-bottom:0}.movement-list time{color:var(--blue);font-variant-numeric:tabular-nums;font-size:14px}.movement-list h3{margin:0;color:var(--gold);font-size:19px}.movement-list p{margin:4px 0;font-size:14px}.protocols{display:flex;flex-wrap:wrap;gap:8px}.protocols span{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 12px;font-size:14px}.repeat-stats{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0;margin-top:0}.repeat-stats strong{display:block;color:var(--gold);font-size:clamp(20px,3vw,29px)}@media(max-width:600px){.exposure-split{gap:12px}.movement-list article{grid-template-columns:1fr;gap:3px}.repeat-stats{grid-template-columns:1fr}.exposure-row{flex-wrap:wrap}}
+
+.flow-overview{padding:22px 22px 12px;background:linear-gradient(145deg,#1b2530,#151d27)}.flow-overview svg{display:block;margin-top:14px;min-width:760px}.flow-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}.flow-legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px}.flow-legend span{display:inline-flex;align-items:center;gap:5px}.flow-legend i{width:19px;border-top:2px solid var(--blue)}.flow-legend .dash{border-top-style:dashed}.flow-legend .btc{border-color:var(--green)}.flow-link{font-size:13px;font-weight:650;color:var(--gold);border:1px solid #64798c;border-radius:6px;padding:6px 13px;white-space:nowrap}.flow-link:hover{background:#293b4b;text-decoration:none}.flow-caption{font-size:12px;margin:8px 0}.flow-picker{margin:4px 0;padding:0;border:0;font-size:12px}.flow-picker summary{color:var(--muted)}.flow-picker p{margin:4px 0}@media(max-width:600px){.flow-overview{padding:14px}.flow-foot{gap:8px}.flow-legend{gap:8px}}
+</style></head><body><header><div class="wrap"><div class="eyebrow">INDEPENDENT FINANCIAL CRIME RESEARCH</div><h1>Ansem Wallet Incident</h1><p class="subtitle">Cross-Chain Fund Flow Reconstruction &amp; Behavioral Analysis</p><p>November 24–25, 2026 · Solana → Arbitrum → Bitcoin</p><p class="draft">RESEARCH AS OF DEC 02, 2026</p></div></header><nav><div class="wrap"><a href="#s01">01 Incident Overview</a><a href="#s02">02 Incident Scale</a><a href="#s03">03 Fund Movement Patterns</a><a href="#s04">04 Trading Behavior Analysis</a><a href="#s05">05 Solana — Initial Fund Movements</a><a href="#s06">06 Relay — Cross-Chain Reconciliation</a><a href="#s07">07 Arbitrum — Aggregation and Distribution</a><a href="#s08">08 Bridgers — Bitcoin Conversion</a><a href="#s09">09 Bitcoin — Final Consolidation</a><a href="#s10">10 Incident Timeline</a><a href="#s11">11 Research &amp; Verification</a><a href="#s12">12 Research Limitations</a><a href="#s13">13 Conclusion</a><a href="#s14">14 References</a></div></nav><main class="wrap"><section id="s01"><div class="section-title"><span>01</span><h2>Incident Overview</h2></div><p>On November 24, 2026, at 09:55 UTC, on-chain analytics account <a href="https://x.com/lookonchain/status/2125166373362102312">Lookonchain reported on X</a> that large-scale token sales and fund movements from a Solana wallet associated with crypto trader Ansem suggested a possible wallet compromise. At the time, approximately 2.15 million USDC was reported to have moved to Arbitrum.</p>
+<p>Later that day, <a href="https://www.coindesk.com/markets/2026/11/24/a-wallet-linked-to-popular-crypto-trader-ansem-sold-usd2-million-in-memecoins-as-his-namesake-token-cratered">Ansem stated that his wallet had been compromised</a>. He suspected unauthorized access to his Bullpen trading account, into which he had imported his Solana wallet's private key.</p>
+<p>The reconstructed route shows existing USDC and assets obtained through memecoin sales moving via intermediary addresses and Relay into an aggregation address on Arbitrum. Approximately 2.57 million USDC in Bridgers swap requests corresponded to 42.24 BTC in payouts. Funds from four Bitcoin recipient addresses subsequently converged at a single address.</p>
+<p><strong>This study reconstructs the fund movements from Solana through Arbitrum to Bitcoin and evaluates the supporting transaction records and cross-chain associations.</strong></p>
+</section><section id="s02"><div class="section-title"><span>02</span><h2>Incident Scale and Market Activity</h2></div>
+<div class="exposure"><div class="eyebrow">INCIDENT EXPOSURE</div><small>Observed Arbitrum USDC inflow</small><a class="exposure-main" href="https://arbiscan.io/address/0xac33748aad09cea8e50484cc0fa168dc23531b4d" rel="noopener" target="_blank">2,566,426 USDC</a><div class="muted">Exact inflow: 2,566,426.526045 USDC · transaction records ↗</div>
+<div class="exposure-split"><div><small>Bitcoin payouts</small><a class="exposure-value gold" href="#s08">42.238839 BTC</a><a class="muted" href="https://arbiscan.io/address/0xc1d13492285eb664951e201bf7c80c7c6318a1b5" rel="noopener" target="_blank">14 payout outputs · contract records ↗</a></div><div><small>Final consolidated balance</small><a class="exposure-value green" href="https://mempool.space/address/bc1pgxwl0mj9y3k7znz7zaax9yystymk473g72mqnn66ss6klky6z3kqe5fczj" rel="noopener" target="_blank">43.86959895 BTC</a><div class="muted">As of December 2 · includes additional inputs ↗</div></div></div>
+<div class="exposure-market"><div class="eyebrow">OBSERVED SELLING PRESSURE</div><h3>Concentrated selling activity</h3><div class="exposure-row"><strong class="sell-value">97.44%</strong><small>Sell share of incident-day DEX activity</small></div><div class="bar" style="height:20px;background:#506579"><i style="width:97.44%;background:#bb7777"></i></div><div class="exposure-row muted"><span>● 1,447 sells</span><span>38 buys ●</span></div><div class="exposure-detail"><span>Tokens involved</span><b>221</b></div><div class="exposure-detail"><span>Daily DEX activity vs. prior seven days</span><b>547.1×</b></div><div class="exposure-detail"><span>Protocol families identified</span><b>10</b></div><small>Own analysis · Bitquery MCP data · DEX activity counts</small></div></div>
+<p>On the incident date, the wallet's trading direction shifted from buying to concentrated selling. Sales across multiple tokens and liquidity pools introduced sell pressure and warrant attention because of their potential implications for liquidity and price formation. This study does not separately quantify the realized price impact.</p><p class="note">Observed USDC inflows and BTC balances are not confirmed incident losses. The final consolidated balance includes additional inputs.</p></section><section id="s03"><div class="section-title"><span>03</span><h2>Fund Movement Patterns</h2></div><div class="diagram flow-overview"><small>CROSS-CHAIN FUND FLOW OVERVIEW</small><svg aria-labelledby="flowTitle flowDesc" role="img" viewbox="0 0 1000 386" xmlns="http://www.w3.org/2000/svg"><title id="flowTitle">Key fund movements from Solana to Bitcoin</title><desc id="flowDesc">Conceptual route from the Solana wallet through Relay to the Arbitrum aggregation address, then through direct and intermediary routes to Bridgers, Bitcoin payouts and final consolidation, including separate BTC inputs.</desc><defs><marker id="farr" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#84a9c6"></path></marker><marker id="garr" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#95d2b5"></path></marker></defs><rect fill="#151d27" height="345" rx="10" stroke="#354352" width="245" x="8" y="8"></rect><text fill="#b5a4ed" font-size="12" font-weight="650" text-anchor="start" x="22" y="31">01  /  SOLANA</text><rect fill="#151d27" height="345" rx="10" stroke="#354352" width="410" x="263" y="8"></rect><text fill="#84a9c6" font-size="12" font-weight="650" text-anchor="start" x="277" y="31">02  /  ARBITRUM</text><rect fill="#151d27" height="345" rx="10" stroke="#354352" width="309" x="683" y="8"></rect><text fill="#dfb578" font-size="12" font-weight="650" text-anchor="start" x="697" y="31">03  /  BITCOIN</text><path d="M130 102 V130" fill="none" marker-end="url(#farr)" stroke="#84a9c6" stroke-width="1.6"></path><path d="M130 178 V206" fill="none" marker-end="url(#farr)" stroke="#84a9c6" stroke-width="1.6"></path><path d="M225 233 H248 V76 H282" fill="none" marker-end="url(#farr)" stroke="#84a9c6" stroke-dasharray="5 5" stroke-width="1.6"></path><path d="M375 102 V128 H345 V145" fill="none" marker-end="url(#farr)" stroke="#84a9c6" stroke-width="1.6"></path><path d="M375 128 H587 V145" fill="none" marker-end="url(#farr)" stroke="#84a9c6" stroke-width="1.6"></path><path d="M345 193 V218 H470 V245" fill="none" marker-end="url(#farr)" stroke="#84a9c6" stroke-width="1.6"></path><path d="M587 193 V218 H470 V245" fill="none" marker-end="url(#farr)" stroke="#84a9c6" stroke-width="1.6"></path><path d="M657 270 H674 V76 H703" fill="none" marker-end="url(#farr)" stroke="#84a9c6" stroke-dasharray="5 5" stroke-width="1.6"></path><path d="M837 102 V119 H731 V140" fill="none" marker-end="url(#garr)" stroke="#95d2b5" stroke-width="1.6"></path><path d="M837 119 H801 V140" fill="none" marker-end="url(#garr)" stroke="#95d2b5" stroke-width="1.6"></path><path d="M837 119 H871 V140" fill="none" marker-end="url(#garr)" stroke="#95d2b5" stroke-width="1.6"></path><path d="M837 119 H941 V140" fill="none" marker-end="url(#garr)" stroke="#95d2b5" stroke-width="1.6"></path><path d="M731 182 V213 H837 V244" fill="none" stroke="#95d2b5" stroke-width="1.6"></path><path d="M801 182 V213 H837 V244" fill="none" stroke="#95d2b5" stroke-width="1.6"></path><path d="M871 182 V213 H837 V244" fill="none" stroke="#95d2b5" stroke-width="1.6"></path><path d="M941 182 V213 H837 V244" fill="none" stroke="#95d2b5" stroke-width="1.6"></path><path d="M837 213 V244" fill="none" marker-end="url(#garr)" stroke="#95d2b5" stroke-width="1.6"></path><path d="M837 312 V294" fill="none" marker-end="url(#garr)" stroke="#95d2b5" stroke-width="1.6"></path><rect fill="#202c39" height="50" rx="8" stroke="#b5a4ed" width="210" x="25" y="52"></rect><text fill="#b5a4ed" font-size="13" font-weight="650" text-anchor="middle" x="130.0" y="72">Subject wallet</text><text fill="#dce5ed" font-size="11" font-weight="400" text-anchor="middle" x="130.0" y="90">GV6UUm…dC52</text><rect fill="#202c39" height="48" rx="8" stroke="#b5a4ed" width="210" x="25" y="130"></rect><text fill="#b5a4ed" font-size="13" font-weight="650" text-anchor="middle" x="130.0" y="150">Asset transfers</text><text fill="#dce5ed" font-size="11" font-weight="400" text-anchor="middle" x="130.0" y="168">USDC · SOL / intermediaries</text><rect fill="#202c39" height="54" rx="8" stroke="#dfb578" width="190" x="35" y="206"></rect><text fill="#dfb578" font-size="13" font-weight="650" text-anchor="middle" x="130.0" y="226">Relay deposit</text><text fill="#dce5ed" font-size="11" font-weight="400" text-anchor="middle" x="130.0" y="244">Cross-chain settlement</text><rect fill="#202c39" height="50" rx="8" stroke="#84a9c6" width="186" x="282" y="52"></rect><text fill="#84a9c6" font-size="13" font-weight="650" text-anchor="middle" x="375.0" y="72">Aggregation 0xAC33…</text><text fill="#dce5ed" font-size="11" font-weight="400" text-anchor="middle" x="375.0" y="90">2.566M USDC</text><rect fill="#202c39" height="48" rx="8" stroke="#84a9c6" width="130" x="280" y="145"></rect><text fill="#84a9c6" font-size="13" font-weight="650" text-anchor="middle" x="345.0" y="165">Direct route</text><text fill="#dce5ed" font-size="11" font-weight="400" text-anchor="middle" x="345.0" y="183">1,066,426 USDC</text><rect fill="#202c39" height="48" rx="8" stroke="#84a9c6" width="158" x="508" y="145"></rect><text fill="#84a9c6" font-size="13" font-weight="650" text-anchor="middle" x="587.0" y="165">3 intermediaries</text><text fill="#dce5ed" font-size="11" font-weight="400" text-anchor="middle" x="587.0" y="183">1,499,995 USDC</text><rect fill="#202c39" height="50" rx="8" stroke="#dfb578" width="375" x="282" y="245"></rect><text fill="#dfb578" font-size="13" font-weight="650" text-anchor="middle" x="469.5" y="265">Bridgers · 14 Swap events</text><text fill="#dce5ed" font-size="11" font-weight="400" text-anchor="middle" x="469.5" y="283">2,566,421 USDC requested</text><rect fill="#202c39" height="50" rx="8" stroke="#dfb578" width="268" x="703" y="52"></rect><text fill="#dfb578" font-size="13" font-weight="650" text-anchor="middle" x="837.0" y="72">BTC payouts</text><text fill="#dce5ed" font-size="11" font-weight="400" text-anchor="middle" x="837.0" y="90">42.238839 BTC</text><rect fill="#233a37" height="42" rx="5" stroke="#95d2b5" width="58" x="702" y="140"></rect><text fill="#95d2b5" font-size="10" font-weight="600" text-anchor="middle" x="731" y="156">hvzh…</text><text fill="#edf2f6" font-size="11" font-weight="400" text-anchor="middle" x="731" y="173">17.553</text><rect fill="#233a37" height="42" rx="5" stroke="#95d2b5" width="58" x="772" y="140"></rect><text fill="#95d2b5" font-size="10" font-weight="600" text-anchor="middle" x="801" y="156">n9qs…</text><text fill="#edf2f6" font-size="11" font-weight="400" text-anchor="middle" x="801" y="173">8.240</text><rect fill="#233a37" height="42" rx="5" stroke="#95d2b5" width="58" x="842" y="140"></rect><text fill="#95d2b5" font-size="10" font-weight="600" text-anchor="middle" x="871" y="156">r3tt…</text><text fill="#edf2f6" font-size="11" font-weight="400" text-anchor="middle" x="871" y="173">8.225</text><rect fill="#233a37" height="42" rx="5" stroke="#95d2b5" width="58" x="912" y="140"></rect><text fill="#95d2b5" font-size="10" font-weight="600" text-anchor="middle" x="941" y="156">sayt…</text><text fill="#edf2f6" font-size="11" font-weight="400" text-anchor="middle" x="941" y="173">8.222</text><text fill="#a3b3c5" font-size="10" font-weight="400" text-anchor="middle" x="837" y="201">4 recipient addresses · BTC</text><rect fill="#202c39" height="50" rx="8" stroke="#95d2b5" width="268" x="703" y="244"></rect><text fill="#95d2b5" font-size="13" font-weight="650" text-anchor="middle" x="837.0" y="264">Consolidation address</text><text fill="#dce5ed" font-size="11" font-weight="400" text-anchor="middle" x="837.0" y="282">43.86959895 BTC</text><text fill="#a3b3c5" font-size="11" font-weight="400" text-anchor="middle" x="837" y="327">Other BTC inputs · fees included</text><text fill="#a3b3c5" font-size="10" font-weight="400" text-anchor="middle" x="837" y="341">Balance is not confirmed loss</text></svg><div class="flow-foot"><div class="flow-legend"><span><i></i> Principal same-chain routes</span><span><i class="dash"></i> Cross-chain association</span><span><i class="btc"></i> BTC linkage</span></div><a class="flow-link" href="map/index.html" rel="noopener" target="_blank">Explore full map <span aria-hidden="true">↗</span></a></div><p class="muted flow-caption">Conceptual overview of key nodes. The complete transaction map provides the individual records and evidence grades. </p></div><p>The observed structure includes repeated transfers, intermediary forwarding, cross-chain settlement, asset conversion and reconsolidation.</p>
+<table>
+<thead>
+<tr>
+<th>Observed pattern</th>
+<th>Research relevance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small preceding transfers</td>
+<td>Examine relation to later large transfers</td>
+</tr>
+<tr>
+<td>Repeated amounts</td>
+<td>Analyze amount regularity</td>
+</tr>
+<tr>
+<td>Rapid intermediary forwarding</td>
+<td>Analyze dwell time and network structure</td>
+</tr>
+<tr>
+<td>Cross-chain movement</td>
+<td>Verify settlement across distinct ledgers</td>
+</tr>
+<tr>
+<td>Asset conversion</td>
+<td>Changes in asset controls and liquidity</td>
+</tr>
+<tr>
+<td>Distribution and reconsolidation</td>
+<td>Analyze connections between routes</td>
+</tr>
+</tbody>
+</table>
+<h3>Comparison with historical financial crime cases</h3><table><thead><tr><th>Case</th><th>Comparison dimension</th><th>Evidence / source</th></tr></thead><tbody><tr><td>Binance 2026</td><td>Multiple addresses and subsequent movements</td><td><a href="https://github.com/Sellina95/independent-financial-crime-research/tree/main/publications/binance-2026">Own research · comparison candidate</a></td></tr><tr><td>Bybit 2025</td><td>Distribution, asset exchange and multiple networks</td><td><a href="https://www.ic3.gov/psa/2025/psa250226">FBI external report</a></td></tr><tr><td>Atomic Wallet 2023</td><td>Personal wallet outflows and Bitcoin conversion</td><td><a href="https://www.elliptic.co/insights/35-million-atomic-wallet-hacker-funnels-crypto-to-north-korea-s-favored-mixer/">Elliptic investigation</a></td></tr><tr><td>Harmony Horizon 2022</td><td>Intermediary addresses and fund movement structure</td><td><a href="https://www.elliptic.co/insights/the-100-million-horizon-hack-following-the-trail-through-tornado-cash-to-north-korea/">Elliptic investigation</a></td></tr><tr><td>Ronin Bridge 2022</td><td>Subsequent movement patterns comparable to Harmony</td><td><a href="https://www.elliptic.co/insights/money-laundering-from-crypto-bridge-hacks-how-your-compliance-team-can-identify-the-risks/">Elliptic comparative research</a></td></tr></tbody></table><p class="note">Historical comparisons are qualitative and draw on external investigations and prior research. They do not establish a common actor.</p><h3>Implications for financial crime investigation</h3><p>Asset distribution, intermediary routing, cross-chain movement and asset conversion have also been reported in historical crypto theft investigations. Their presence in this case highlights the value of examining network-wide connections and deviations from prior behavior alongside individual transactions.</p></section><section id="s04"><div class="section-title"><span>04</span><h2>Trading Behavior Analysis <small>— How did activity differ from the baseline?</small></h2></div><p>The Solana wallet associated with Ansem belongs to the trading context of multiple tokens, with DEX activity, asset transfers and account-related events. Aggregate transfer-event counts alone do not capture changes in trading behavior. This analysis separates ledger events from DEX activity and compares trading direction and frequency on the incident date with the preceding seven days.</p><div class="behavior"><div><small>Seven days before the incident</small><strong>19</strong><div class="bar"><i style="width:100%;background:#84a9c6"></i></div><small>19 buys · 0 sells</small></div><div><small>Incident date</small><strong>1,485</strong><div class="bar"><i style="width:2.56%;background:#84a9c6"></i><i style="width:97.44%;background:#dfb578"></i></div><small>38 buys · 1,447 sells</small></div></div>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Seven days before the incident</th>
+<th>Incident date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buys</td>
+<td>19</td>
+<td>38</td>
+</tr>
+<tr>
+<td>Sells</td>
+<td>0</td>
+<td>1,447</td>
+</tr>
+<tr>
+<td>Total DEX activity</td>
+<td>19</td>
+<td>1,485</td>
+</tr>
+<tr>
+<td>Daily average DEX activity</td>
+<td>2.71</td>
+<td>1,485</td>
+</tr>
+<tr>
+<td>Sell share</td>
+<td>0%</td>
+<td>97.44%</td>
+</tr>
+</tbody>
+</table>
+<p>Increase in average daily activity</p>
+<h3><strong>547.1×</strong></h3>
+<p>1,485 ÷ (19 ÷ 7)</p>
+<p>The observed buy-oriented pattern shifted sharply toward concentrated selling on the incident date.</p>
+<p>The distinguishing feature was not simply higher activity: the change in trading direction coincided with external fund movements. Changes in direction and frequency provide useful investigative signals.</p>
+<p>Source: Bitquery MCP trader_profile DEX activity counts; distinct from all transfer events or unique transaction signatures.</p>
+</section><section id="s05"><div class="section-title"><span>05</span><h2>Solana — Initial Fund Movements and Trading Patterns</h2></div>
+<p>On November 24, 2026, at 06:46:32 UTC, 515,278.644795 USDC moved from the subject wallet to an external address. Seven seconds later, 404.668859642 SOL was sent to the same recipient. Subsequent observations include intermediary USDC transfers, concentrated DEX activity and Relay deposits.</p>
+<div class="exposure"><div class="eyebrow">SOLANA · INITIAL FUND MOVEMENTS</div><small>24 November 2026 · UTC</small><div class="movement-list">
+<article><time>06:46:32</time><div><h3>515,278.644795 USDC</h3><p>First major USDC movement · G1hBw…yw96k</p><a href="https://solscan.io/tx/ghxzcDR5nkt1kcPH7WvwJGPCzUK7gHkP94qo7ZkKbQF2d8DUQRBApwaV213eyB3KtbRh2dgTB9iaQdFejo8pW2x" rel="noopener" target="_blank">Transaction record ↗</a></div></article>
+<article><time>06:46:39</time><div><h3>404.668859642 SOL</h3><p>Additional transfer to the same address seven seconds later</p><a href="https://solscan.io/tx/5y6KTGvUohg832WroYNLhN6Azr4VUiPoL8Cs55qcX6Q9qszDWXHdsTirtmkU8cHJ4JuncV3fts5wa54yEzEKBGiG" rel="noopener" target="_blank">Transaction record ↗</a></div></article>
+<article><time>07:52:48–07:54:01</time><div><h3>USDC forwarded through intermediaries</h3><p>A preceding 1 USDC transfer followed by 515,277.644795 USDC</p></div></article>
+<article><time>08:33:55–11:02:26</time><div><h3>Concentrated DEX trading</h3><p>1,485 DEX activity records · 1,447 sells · 221 tokens</p></div></article>
+<article><time>09:01:56–10:10:55</time><div><h3>Repeated SOL transfers of equal size</h3><p>12 transfers of 2,000 SOL · 24,000 SOL</p></div></article></div><small>Time windows may overlap; the amounts at each stage are not necessarily attributable in full to the same funds.</small></div>
+<h3>Protocols identified in the trading records</h3><div class="protocols"><span>PumpSwap</span><span>Meteora</span><span>Raydium</span><span>Orca Whirlpool</span><span>Pump.fun</span><span>Manifest</span><span>ZeroFi</span><span>Scorch</span><span>GoonFi</span><span>BisonFi</span></div><p class="muted">Ten protocol families identified in the research data. This list does not represent each protocol's share of sales.</p>
+<div class="diagram"><small>REPEATED SOL TRANSFERS · TRANSACTION LEVEL</small><div class="exposure-split repeat-stats"><div><small>Direct transfers to Relay</small><strong>29 transfers</strong></div><div><small>Direct transfer volume (SOL)</small><strong>26,810.40</strong></div><div><small>Repeated 2,000 SOL</small><strong>12 transfers</strong></div></div><svg aria-label="Actual timeline of 12 repeated 2,000 SOL transfers" role="img" viewbox="0 0 940 185"><line stroke="#354352" stroke-dasharray="3 4" x1="65.0" x2="65.0" y1="35" y2="125"></line><text fill="#a3b3c5" font-size="12" text-anchor="middle" x="65.0" y="148">09:00</text><line stroke="#354352" stroke-dasharray="3 4" x1="227.0" x2="227.0" y1="35" y2="125"></line><text fill="#a3b3c5" font-size="12" text-anchor="middle" x="227.0" y="148">09:15</text><line stroke="#354352" stroke-dasharray="3 4" x1="389.0" x2="389.0" y1="35" y2="125"></line><text fill="#a3b3c5" font-size="12" text-anchor="middle" x="389.0" y="148">09:30</text><line stroke="#354352" stroke-dasharray="3 4" x1="551.0" x2="551.0" y1="35" y2="125"></line><text fill="#a3b3c5" font-size="12" text-anchor="middle" x="551.0" y="148">09:45</text><line stroke="#354352" stroke-dasharray="3 4" x1="713.0" x2="713.0" y1="35" y2="125"></line><text fill="#a3b3c5" font-size="12" text-anchor="middle" x="713.0" y="148">10:00</text><line stroke="#354352" stroke-dasharray="3 4" x1="875.0" x2="875.0" y1="35" y2="125"></line><text fill="#a3b3c5" font-size="12" text-anchor="middle" x="875.0" y="148">10:15</text><line opacity=".35" stroke="#dfb578" x1="65" x2="875" y1="75" y2="75"></line><circle cx="85.88" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:01:56 UTC · 2,000 SOL</title></circle><circle cx="108.56" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:04:02 UTC · 2,000 SOL</title></circle><circle cx="131.24" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:06:08 UTC · 2,000 SOL</title></circle><circle cx="153.92000000000002" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:08:14 UTC · 2,000 SOL</title></circle><circle cx="176.42" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:10:19 UTC · 2,000 SOL</title></circle><circle cx="336.26" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:25:07 UTC · 2,000 SOL</title></circle><circle cx="358.94" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:27:13 UTC · 2,000 SOL</title></circle><circle cx="381.44" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:29:18 UTC · 2,000 SOL</title></circle><circle cx="404.48" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:31:26 UTC · 2,000 SOL</title></circle><circle cx="427.52" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>09:33:34 UTC · 2,000 SOL</title></circle><circle cx="808.04" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>10:08:48 UTC · 2,000 SOL</title></circle><circle cx="830.9" cy="75" fill="#dfb578" r="6" stroke="#11161d" stroke-width="2"><title>10:10:55 UTC · 2,000 SOL</title></circle><path d="M85.88 94V104H176.42V94" fill="none" stroke="#84a9c6"></path><text fill="#84a9c6" font-size="12" text-anchor="middle" x="131.14999999999998" y="121">5 transfers</text><path d="M336.26 94V104H427.52V94" fill="none" stroke="#84a9c6"></path><text fill="#84a9c6" font-size="12" text-anchor="middle" x="381.89" y="121">5 transfers</text><path d="M808.04 94V104H830.9V94" fill="none" stroke="#84a9c6"></path><text fill="#84a9c6" font-size="12" text-anchor="middle" x="819.47" y="121">2 transfers</text><text fill="#a3b3c5" font-size="12" text-anchor="middle" x="470" y="177">2026-11-24 · UTC · Each dot represents one transfer</text></svg><div class="exposure-row"><span>Share of direct transfer volume in repeated 2,000 SOL transfers</span><b class="gold">89.5%</b></div><div class="bar" style="background:#354352;height:12px"><i style="width:89.5175%;background:#dfb578"></i></div><p class="muted">24,000 / 26,810.399322795 SOL, based on 29 direct transfers from the subject wallet to Relay. This differs from the V6 map scope of 22 Relay SOL deposits (28,311.53 SOL, including intermediary routes).</p></div>
+<p>Repeated transfers formed three temporal clusters of five, five and two transactions. Amount regularity and temporal concentration informed the subsequent cross-chain settlement investigation.</p></section><section id="s06"><div class="section-title"><span>06</span><h2>Relay — Cross-Chain Fund Movement</h2></div><p>In the studied route, Relay connects assets deposited on Solana with USDC payouts on Arbitrum. The study links source and destination transactions to identify where assets crossed network boundaries.</p><div class="metrics"><div class="metric"><small>Solana deposit</small><strong>SOL · USDC</strong><p>Source network</p></div><div class="metric"><small>Relay</small><strong>Cross-chain</strong><p>Deposit-to-payout linkage</p></div><div class="metric"><small>Arbitrum payout</small><strong>USDC</strong><p>Destination network</p></div></div><p>Solana deposit records and Arbitrum payout records reside on separate ledgers. The research methodology details the reconciliation of order identifiers and transaction hashes.</p></section><section id="s07"><div class="section-title"><span>07</span><h2>Arbitrum — USDC Aggregation and Distribution</h2></div><p>USDC inflows and outflows were reconstructed around the following Arbitrum address.</p>
+<p>Aggregation Address · Arbitrum</p>
+<p>0xac33748aad09cea8e50484cc0fa168dc23531b4d</p>
+<p><a href="https://arbiscan.io/address/0xac33748aad09cea8e50484cc0fa168dc23531b4d">View on Arbiscan</a></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>USDC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observed cumulative inflow</td>
+<td>2,566,426.526045</td>
+</tr>
+<tr>
+<td>V6 verified outflow</td>
+<td>2,566,426.017013</td>
+</tr>
+<tr>
+<td>Difference within scope</td>
+<td>0.509032</td>
+</tr>
+</tbody>
+</table>
+<div class="diagram"><small>DIRECT RELAY SETTLEMENT · 17 ASSOCIATIONS</small><div class="metrics"><div class="metric"><small>120-second settlement delay</small><strong>9 cases</strong></div><div class="metric"><small>121-second settlement delay</small><strong>8 cases</strong></div><div class="metric"><small>Associated USDC total</small><strong>1,832,902.12</strong></div></div><svg aria-label="USDC amounts in direct Relay payouts" role="img" viewbox="0 0 940 245"><path d="M65 195H925" stroke="#526070"></path><rect fill="#84a9c6" height="21.90115840996667" rx="3" width="35" x="72" y="173.09884159003332"><title>09:01:39 · 21194.669429 USDC · 300 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="89" y="211">09:01</text><rect fill="#84a9c6" height="145.81990937536665" rx="3" width="35" x="121" y="49.18009062463335"><title>09:03:57 · 141116.041331 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="138" y="211">09:03</text><rect fill="#84a9c6" height="145.68235968146666" rx="3" width="35" x="170" y="49.317640318533336"><title>09:06:03 · 140982.928724 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="187" y="211">09:06</text><rect fill="#84a9c6" height="145.4483141558" rx="3" width="35" x="219" y="49.551685844199994"><title>09:08:09 · 140756.433054 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="236" y="211">09:08</text><rect fill="#84a9c6" height="145.3556349252" rx="3" width="35" x="268" y="49.64436507479999"><title>09:10:15 · 140666.743476 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="285" y="211">09:10</text><rect fill="#84a9c6" height="145.266618171" rx="3" width="35" x="317" y="49.733381828999995"><title>09:12:20 · 140580.59823 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="334" y="211">09:12</text><rect fill="#84a9c6" height="145.45427179573335" rx="3" width="35" x="366" y="49.54572820426665"><title>09:27:07 · 140762.198512 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="383" y="211">09:27</text><rect fill="#84a9c6" height="145.51468311910003" rx="3" width="35" x="415" y="49.48531688089997"><title>09:29:13 · 140820.661083 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="432" y="211">09:29</text><rect fill="#84a9c6" height="145.79375304890002" rx="3" width="35" x="464" y="49.206246951099985"><title>09:31:18 · 141090.728757 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="481" y="211">09:31</text><rect fill="#84a9c6" height="145.73409544816667" rx="3" width="35" x="513" y="49.26590455183333"><title>09:33:26 · 141032.995595 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="530" y="211">09:33</text><rect fill="#84a9c6" height="145.6556158585" rx="3" width="35" x="562" y="49.3443841415"><title>09:35:34 · 140957.047605 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="579" y="211">09:35</text><rect fill="#84a9c6" height="90.88712545046667" rx="3" width="35" x="611" y="104.11287454953333"><title>09:37:39 · 87955.282694 USDC · 1247.36859571 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="628" y="211">09:37</text><rect fill="#84a9c6" height="11.521619614866665" rx="3" width="35" x="660" y="183.47838038513333"><title>09:39:46 · 11149.954466 USDC · 158.036358437 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="677" y="211">09:39</text><rect fill="#84a9c6" height="11.458267852633334" rx="3" width="35" x="709" y="183.54173214736667"><title>09:41:53 · 11088.646309 USDC · 156.870960956 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="726" y="211">09:41</text><rect fill="#84a9c6" height="11.340716591466666" rx="3" width="35" x="758" y="183.65928340853333"><title>09:44:01 · 10974.887024 USDC · 155.306407692 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="775" y="211">09:44</text><rect fill="#84a9c6" height="145.63798111273334" rx="3" width="35" x="807" y="49.36201888726666"><title>10:10:49 · 140939.981722 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="824" y="211">10:10</text><rect fill="#84a9c6" height="145.5267309746" rx="3" width="35" x="856" y="49.473269025399986"><title>10:12:55 · 140832.320298 USDC · 2000 SOL</title></rect><text fill="#a3b3c5" font-size="9" text-anchor="middle" x="873" y="211">10:12</text></svg><p class="muted">Payout amounts in USDC for 17 direct Relay associations. Bars follow transaction order, not proportional time intervals.</p></div><details><summary>Detailed table: 17 deposit–payout associations</summary><table><thead><tr><th>Solana UTC</th><th>Arbitrum UTC</th><th>SOL</th><th>USDC</th><th>Delay</th><th>Evidence</th></tr></thead><tbody><tr><td>08:59:38</td><td><a href="https://arbiscan.io/tx/0x2149c13be0de57cacb2704f43f3a210f4784cdcae23fc78e3734d70b4989c4d2">09:01:39</a></td><td>300</td><td>21194.669429</td><td>121 s</td><td>Order ID</td></tr><tr><td>09:01:56</td><td><a href="https://arbiscan.io/tx/0xc6382fd62f7c851e2b2bbb1e4e9e378651e1558e2a07f596a4220a9b6a1cbaee">09:03:57</a></td><td>2000</td><td>141116.041331</td><td>121 s</td><td>Fill hash</td></tr><tr><td>09:04:02</td><td><a href="https://arbiscan.io/tx/0x973bfd570482dea19ad0a420b058900b5c01127f4f1a0a5c66a3b9a02c6fc043">09:06:03</a></td><td>2000</td><td>140982.928724</td><td>121 s</td><td>Fill hash</td></tr><tr><td>09:06:08</td><td><a href="https://arbiscan.io/tx/0x4aa7b93c17dcf032e573d14437103646844af78c6936aefa818e34b0fa413d0a">09:08:09</a></td><td>2000</td><td>140756.433054</td><td>121 s</td><td>Order ID</td></tr><tr><td>09:08:14</td><td><a href="https://arbiscan.io/tx/0xde44bd96c210b19761f0481062bced9b9039a4b2136398970defc8607d63b4dd">09:10:15</a></td><td>2000</td><td>140666.743476</td><td>121 s</td><td>Order ID</td></tr><tr><td>09:10:19</td><td><a href="https://arbiscan.io/tx/0x1eeb78b963a930aff8b4439bc7ffb4f4be128c0fbc6a4132554c3dfa96f0f69a">09:12:20</a></td><td>2000</td><td>140580.59823</td><td>121 s</td><td>Order ID</td></tr><tr><td>09:25:07</td><td><a href="https://arbiscan.io/tx/0xb6db781303e0a7ce2eba5bdb5fbfa9760c2899048c3f4a4b2759ab3362594cc8">09:27:07</a></td><td>2000</td><td>140762.198512</td><td>120 s</td><td>Order ID</td></tr><tr><td>09:27:13</td><td><a href="https://arbiscan.io/tx/0xf99ec2934278f09dbd54adc81d588c855eaba18b59648b081ded8c01757edc97">09:29:13</a></td><td>2000</td><td>140820.661083</td><td>120 s</td><td>Order ID</td></tr><tr><td>09:29:18</td><td><a href="https://arbiscan.io/tx/0x96bce6b9fb23258a2a2ab3d96a66f04ea70e503f3329038ae9b141e084628d80">09:31:18</a></td><td>2000</td><td>141090.728757</td><td>120 s</td><td>Order ID</td></tr><tr><td>09:31:26</td><td><a href="https://arbiscan.io/tx/0x9305f1bd23385459f0e367c51de99ca2f3fa35bc53ed7d5ae8079e713e2b7708">09:33:26</a></td><td>2000</td><td>141032.995595</td><td>120 s</td><td>Order ID</td></tr><tr><td>09:33:34</td><td><a href="https://arbiscan.io/tx/0x47f717a02e6930059c56bff50ba786aa8e7544613186b52c6a1fb56108a95c30">09:35:34</a></td><td>2000</td><td>140957.047605</td><td>120 s</td><td>Order ID</td></tr><tr><td>09:35:39</td><td><a href="https://arbiscan.io/tx/0x78a3b8ae025ba652689079fee31ea154386bb62557164da566ad15e5fdff323c">09:37:39</a></td><td>1247.36859571</td><td>87955.282694</td><td>120 s</td><td>Order ID</td></tr><tr><td>09:37:46</td><td><a href="https://arbiscan.io/tx/0xd4988aeea7db252c60b310cfa05d543b9c2c4419ac53cbc27716e6fa0952eb0b">09:39:46</a></td><td>158.036358437</td><td>11149.954466</td><td>120 s</td><td>Order ID</td></tr><tr><td>09:39:53</td><td><a href="https://arbiscan.io/tx/0x25ecbb5b9334f823b04aec04953ddfac1e7096c34b4429ba7f1fd334884476d4">09:41:53</a></td><td>156.870960956</td><td>11088.646309</td><td>120 s</td><td>Order ID</td></tr><tr><td>09:42:00</td><td><a href="https://arbiscan.io/tx/0x227475f70f782da5e4833136842a72078ab540abf6cc63b43d6f698cc3f78402">09:44:01</a></td><td>155.306407692</td><td>10974.887024</td><td>121 s</td><td>Order ID</td></tr><tr><td>10:08:48</td><td><a href="https://arbiscan.io/tx/0x1b56b1ddf705e963817aea8456dfa74da8391a897edd255df856602812898139">10:10:49</a></td><td>2000</td><td>140939.981722</td><td>121 s</td><td>Order ID</td></tr><tr><td>10:10:55</td><td><a href="https://arbiscan.io/tx/0xf269d187b72e8c3454190eec57dbfb3cf09936318c9653fadf631b18d1e8318a">10:12:55</a></td><td>2000</td><td>140832.320298</td><td>120 s</td><td>Order ID</td></tr></tbody></table></details><p class="note">The 120–121 second interval is the observed deposit-to-payout delay, not the interval between successive transfers or proof of automation.</p><p>Principal outflows followed two routes.</p>
+<p>Direct Bridgers route</p>
+<p><strong>1,066,426 USDC</strong></p>
+<p>Route through three intermediaries</p>
+<p><strong>1,499,995 USDC</strong></p>
+<p>USDC amounts recorded in Bridgers Swap events</p>
+<p>Direct and intermediary transfers include successive movements of funds. Intermediate transaction volumes are not added together as losses.</p>
+</section><section id="s08"><div class="section-title"><span>08</span><h2>Bridgers — Bitcoin Conversion</h2></div><p>The core follow-up verification reconciled Arbitrum smart contract events with actual Bitcoin payout transactions.</p>
+<p>Ordinary token transfer records establish that USDC arrived at the Bridgers address but do not, on their own, establish the cross-chain payout.</p>
+<p>Using Bitquery MCP’s <code>arbitrum_tx_events</code> function, the study retrieved <code>Swap</code> events containing the requested asset and Bitcoin destination address.</p>
+<h3><strong>Observed event structure</strong></h3>
+<pre><code>Event: Swap
+
+fromToken: USDC
+toToken: BTC
+sender: Arbitrum source address
+destination: Bitcoin address
+fromAmount: USDC amount
+minReturnAmount: Minimum return parameter
+</code></pre>
+<p>Events from 14 transactions were extracted and compared with Bitcoin payout records.</p>
+<table>
+<thead>
+<tr>
+<th>BTC recipient address</th>
+<th>Swap count</th>
+<th>Requested USDC</th>
+<th>Actual BTC payout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bc1qhvzh…hvv0</td>
+<td>5</td>
+<td>1,066,426</td>
+<td>17.552916</td>
+</tr>
+<tr>
+<td>bc1qn9qs…7c27</td>
+<td>3</td>
+<td>499,998</td>
+<td>8.239567</td>
+</tr>
+<tr>
+<td>bc1qr3tt…fxyh</td>
+<td>3</td>
+<td>499,998</td>
+<td>8.224581</td>
+</tr>
+<tr>
+<td>bc1qsayt…nm0m</td>
+<td>3</td>
+<td>499,999</td>
+<td>8.221775</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>14</strong></td>
+<td><strong>2,566,421</strong></td>
+<td><strong>42.238839</strong></td>
+</tr>
+</tbody>
+</table>
+<h3><strong>Verification results</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Verification item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swap event retrieval</td>
+<td>14/14</td>
+</tr>
+<tr>
+<td>Unique Arbitrum transactions</td>
+<td>14/14</td>
+</tr>
+<tr>
+<td>Bitcoin destination address set</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>Order and payout output counts per address</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>BTC payout UTXO verification</td>
+<td>14/14</td>
+</tr>
+<tr>
+<td>One-to-one order-to-output attribution</td>
+<td>Unresolved</td>
+</tr>
+<tr>
+<td>Independent Arbitrum receipt verification</td>
+<td>Incomplete</td>
+</tr>
+</tbody>
+</table>
+<p>These results support address-level payout correspondence across the two networks.</p>
+<p>Interpreting <code>minReturnAmount</code> in eight-decimal BTC units gives a total of 42.526159 BTC, exceeding actual payouts by 0.287320 BTC. The parameter semantics and the cause of this difference remain unresolved; it is not established as a fee or loss.</p>
+</section><section id="s09"><div class="section-title"><span>09</span><h2>Bitcoin — Final Consolidation</h2></div><p>The 14 principal Bitcoin payout outputs were subsequently spent through four recipient addresses into a single Taproot consolidation address.</p>
+<p>Bitcoin Consolidation Address</p>
+<p>bc1pgxwl0mj9y3k7znz7zaax9yystymk473g72mqnn66ss6klky6z3kqe5fczj</p>
+<p>Verified balance as of December 2, 2026</p>
+<h3><strong>43.86959895 BTC</strong></h3>
+<p>Confirmed unspent outputs</p>
+<h3><strong>6</strong></h3>
+<p>BTC spent from this address</p>
+<h3><strong>0 BTC</strong></h3>
+<p><a href="https://mempool.space/address/bc1pgxwl0mj9y3k7znz7zaax9yystymk473g72mqnn66ss6klky6z3kqe5fczj">View on Bitcoin Explorer</a></p>
+<p>The final balance comprises more than the Bridgers payouts. Prior and other small BTC inputs are included, with network fees deducted during consolidation.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>BTC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Principal Bridgers-associated payouts</td>
+<td>42.23883900</td>
+</tr>
+<tr>
+<td>Separate prior inflow</td>
+<td>1.58549506</td>
+</tr>
+<tr>
+<td>Other UTXOs</td>
+<td>0.04530982</td>
+</tr>
+<tr>
+<td>Direct small deposit</td>
+<td>0.00000333</td>
+</tr>
+<tr>
+<td>Consolidation transaction fees</td>
+<td>-0.00004826</td>
+</tr>
+<tr>
+<td><strong>Final balance</strong></td>
+<td><strong>43.86959895</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The entire final balance is therefore not attributed to direct losses in the Ansem incident.</p>
+</section><section id="s10"><div class="section-title"><span>10</span><h2>Incident Timeline</h2></div><ol>
+<li><p><strong>November 24 — Initial fund movements</strong> — External report and own observations</p>
+<p>Existing USDC began moving to an external address.</p>
+</li>
+<li><p><strong>November 24, morning — Large-scale token sales</strong> — Trading behavior analysis</p>
+<p>Concentrated selling and asset movements differed from the prior observed trading pattern.</p>
+</li>
+<li><p><strong>November 24 — Relay bridge movements</strong>Cross-chain research</p>
+<p>SOL and USDC moved via Relay toward the Arbitrum aggregation address.</p>
+</li>
+<li><p><strong>November 24 — Public incident reporting</strong>Lookonchain · Ansem · CoinDesk</p>
+<p>Unusual activity was reported publicly and Ansem stated that his wallet may have been compromised.</p>
+</li>
+<li><p><strong>November 24, evening — Bridgers swaps</strong>14 Swap events</p>
+<p>Approximately 2.566 million USDC was associated with Bitcoin swap requests.</p>
+</li>
+<li><p><strong>November 24–25 — Bitcoin payouts and consolidation</strong>UTXO tracing</p>
+<p>Funds paid to four BTC recipient addresses converged at one consolidation address.</p>
+</li>
+<li><p><strong>November 27 — PublicAML follow-up report</strong>External investigation</p>
+<p>PublicAML reported the Bitcoin consolidation route and a balance of approximately 43.87 BTC.</p>
+</li>
+<li><p><strong>December 2 — Own follow-up verification</strong>Bitquery MCP · Mempool.space · Python</p>
+<p>Swap events, BTC payout outputs, address-level correspondence and final balance were re-examined.</p>
+</li>
+</ol>
+</section><section id="s11"><div class="section-title"><span>11</span><h2>Research &amp; Verification</h2></div><p>This study reconstructs publicly reported fund movements using blockchain records and evaluates reproducibility through distinct data sources and verification methods.</p>
+<p>This study used <a href="https://bitquery.io/">Bitquery MCP</a> as its primary data collection tool to analyze publicly available blockchain transaction records independently. Prior investigations by <a href="https://bitquery.io/investigations/ansem-solana-wallet-drain">Bitquery</a> and <a href="https://publicaml.org/ansem-wallet-drain/">PublicAML</a> served as comparison material. Own observations are distinguished from external reporting.</p>
+<h3>11.1 Research Tools and Data Sources</h3>
+<p><strong>Bitquery MCP</strong></p>
+<p>Multi-chain transaction retrieval, wallet profiling, trading behavior analysis and smart contract event extraction.</p>
+<p><strong>Independent RPC</strong></p>
+<p>Cross-checking original transactions, receipts, instruction data and order identifiers within the verified scope.</p>
+<p><strong>Python</strong></p>
+<p>Ledger reconstruction, normalization, deduplication, reconciliation and SHA-256 evidence integrity management.</p>
+<p><strong>Relay Explorer</strong></p>
+<p>Solana deposit and Arbitrum settlement associations and order information.</p>
+<p><strong>Mempool.space</strong></p>
+<p>Cross-checking Bitcoin transactions, UTXO spending relationships and final address balances.</p>
+<h3>11.2 Verification Coverage</h3><div class="metrics"><div class="metric"><small>V6 base transfer records</small><strong>105</strong><p>Base map scope</p></div><div class="metric"><small>Solana–Arbitrum associations</small><strong>24</strong><p>By evidence grade</p></div><div class="metric"><small>Independent Order ID matches</small><strong>15</strong><p>Cross-ledger reconciliation</p></div><div class="metric"><small>Bridgers Swap</small><strong>14</strong><p>Unique events</p></div><div class="metric"><small>BTC payout UTXOs</small><strong>14/14</strong><p>Spending relationships</p></div><div class="metric"><small>BTC destinations</small><strong>4/4</strong><p>Address-set reconciliation</p></div></div><details><summary>Solana–Arbitrum evidence breakdown</summary><table><thead><tr><th>Evidence grade</th><th>Count</th></tr></thead><tbody><tr><td>INDEPENDENT_ONCHAIN_ORDER_ID_MATCH</td><td>15</td></tr><tr><td>RETAINED_FULL_FILL_HASH_MATCH</td><td>2</td></tr><tr><td>INTERMEDIARY_ROUTE_LINKED</td><td>5</td></tr><tr><td>RETAINED_ROUTE_ASSOCIATION</td><td>2</td></tr></tbody></table><p>Of the 24 associations, 15 have independent Order ID matches. The remainder have distinct evidence grades.</p></details><h3>11.3 Methodology and Evidence Management</h3>
+<table>
+<thead>
+<tr>
+<th>Research principle</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw data preservation</td>
+<td>Stored API requests and responses</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Python extraction and validation code</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td>SHA-256 Manifest</td>
+</tr>
+<tr>
+<td>Deduplication</td>
+<td>Transaction hashes and event identifiers</td>
+</tr>
+<tr>
+<td>Amount accuracy</td>
+<td>Integer arithmetic in minimum token units</td>
+</tr>
+<tr>
+<td>Independent verification</td>
+<td>RPC and separate Bitcoin data cross-checks</td>
+</tr>
+<tr>
+<td>Attribution boundaries</td>
+<td>Separate address linkage from ownership inference</td>
+</tr>
+<tr>
+<td>Evidence classification</td>
+<td>Observed, reported, inferred and unknown</td>
+</tr>
+</tbody>
+</table>
+<h3>11.4 Evidence Classification</h3>
+<p><strong>OBSERVED — Direct observation</strong></p>
+<p>Facts directly observed in ledger, contract event, token transfer or UTXO data.</p>
+<p><strong>REPORTED — External reporting</strong></p>
+<p>Statements from parties involved, news outlets or external blockchain research organizations.</p>
+<p><strong>INFERRED — Evidence-based inference</strong></p>
+<p>Conclusions supported by associations between observations but not directly established.</p>
+<p><strong>UNKNOWN — Unresolved</strong></p>
+<p>Information that cannot be determined from the available evidence.</p>
+</section><section id="s12"><div class="section-title"><span>12</span><h2>Research Limitations</h2></div><p>The available records support reconstruction of the studied fund routes and cross-chain relationships but do not establish the following.</p>
+<ul>
+<li>Identity of the individual or organization executing the transactions.</li>
+<li>The specific mechanism of the suspected Bullpen account or private key compromise.</li>
+<li>Economic ownership and incident attribution of all transferred funds.</li>
+<li>Complete one-to-one mapping between individual Bridgers orders and BTC payout outputs.</li>
+<li>Independent Arbitrum RPC receipt verification of Bridgers Swap events.</li>
+<li>Cause of the difference between <code>minReturnAmount</code> and actual BTC payouts.</li>
+<li>Original provenance of the separate BTC inflows included in the final address.</li>
+<li>Complete Ethereum and Hyperliquid routes described in external reports.</li>
+</ul>
+<p>The Arbitrum-to-Bitcoin follow-up was conducted after reviewing PublicAML's report. It is therefore a replication and verification exercise rather than a blind destination-discovery test.</p>
+</section><section id="s13"><div class="section-title"><span>13</span><h2>Conclusion</h2></div><p>The study reconstructed changes in the trading behavior of the Ansem-associated wallet and fund movements across three networks on and after November 24, 2026.</p><div class="metrics"><div class="metric"><small>Arbitrum cumulative inflow</small><strong>2,566,426.526045</strong><p>USDC</p></div><div class="metric"><small>Bridgers swap requests</small><strong>2,566,421</strong><p>USDC</p></div><div class="metric"><small>Corresponding BTC payouts</small><strong>42.238839</strong><p>BTC</p></div><div class="metric"><small>Final consolidated balance</small><strong>43.86959895</strong><p>BTC · includes other inputs</p></div></div><p><strong>Key finding:</strong> Cross-chain settlement and reconsolidation illustrate why fund-flow research must consider the transaction network rather than individual addresses alone.</p><p class="note">The final balance is not a confirmed loss amount and does not establish an actor's identity or criminal liability.</p></section><section id="s14"><div class="section-title"><span>14</span><h2>References</h2></div><ul>
+<li><a href="https://lookonchain.com/feeds/83961">Lookonchain</a></li>
+<li><a href="https://www.coindesk.com/markets/2026/11/24/a-wallet-linked-to-popular-crypto-trader-ansem-sold-usd2-million-in-memecoins-as-his-namesake-token-cratered">CoinDesk</a></li>
+<li><a href="https://bitquery.io/investigations/ansem-solana-wallet-drain">Bitquery</a></li>
+<li><a href="https://publicaml.org/ansem-wallet-drain/">PublicAML</a></li>
+<li><a href="https://relay.link/">Relay Explorer</a></li>
+<li><a href="https://mempool.space/">Mempool.space</a></li>
+</ul>
+<p>This report does not allege criminal conduct, negligence or legal liability by any named individual or organization.</p>
+</section></main><footer class="wrap">Independent Financial Crime Research · English edition</footer></body></html>

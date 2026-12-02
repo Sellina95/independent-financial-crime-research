@@ -65,6 +65,35 @@ This case compares observable Bitcoin transaction links with the U.S. Department
 
 > **Evidence boundary:** The research supports a partial on-chain reconstruction. It does not independently establish the complete transaction history, beneficial ownership, or the DOJ's identity-attribution process.
 
+---
+
+### 03 — [Ansem Wallet Incident (2026)](publications/ansem-2026/README.md)
+
+*Cross-Chain Fund Flow Reconstruction & Behavioral Analysis*
+
+**Networks:** Solana → Arbitrum → Bitcoin
+
+**Research date:** December 2, 2026
+
+**Research status:** Completed, scope-limited reconstruction
+
+This investigation examines abnormal trading activity and subsequent cross-chain asset movements associated with the reported Ansem wallet incident.
+
+**Selected findings:**
+
+- Identified a 547.1-fold increase in daily DEX activity relative to the preceding seven-day baseline.
+- Reconstructed repeated 2,000 SOL transfers and observed cross-chain settlement patterns.
+- Established 15 independent on-chain Order ID matches between Solana and Arbitrum.
+- Reconciled 2,566,426.526045 USDC in observed Arbitrum inflows.
+- Examined 14 Bridgers Swap events and corresponding Bitcoin payout activity across four destination addresses.
+- Verified the consumption of 14 Bitcoin payout outputs and a final address balance of 43.86959895 BTC as of December 2, 2026.
+
+**[Read the Full Visual Research Report](https://sellina95.github.io/independent-financial-crime-research/ansem-2026/)**
+
+**[Explore the Interactive Cross-Chain Map](https://sellina95.github.io/independent-financial-crime-research/ansem-2026/map/)**
+
+> **Evidence boundary:** Observed transfer volumes do not represent confirmed incident losses. The final Bitcoin balance includes additional inputs. The Arbitrum-to-Bitcoin reconstruction was performed with prior knowledge of external reporting. Individual order-to-output attribution and beneficial ownership remain unresolved.
+
 ## Research Methodology
 
 Every material finding is assessed using explicit evidence classifications:
