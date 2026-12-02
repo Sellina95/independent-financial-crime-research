@@ -8,10 +8,6 @@ November 24–25, 2026 · Solana → Arbitrum → Bitcoin
 
 **Research as of December 2, 2026**
 
-**[Open the full original visual report ↗](https://sellina95.github.io/independent-financial-crime-research/ansem-2026/)** · [Interactive map](https://sellina95.github.io/independent-financial-crime-research/ansem-2026/map/) · [Research dataset](evidence/datasets/MAP_DATASET_V7.json)
-
-[01](#01-incident-overview) · [02](#02-incident-scale-and-market-activity) · [03](#03-fund-movement-patterns) · [04](#04-trading-behavior-analysis--how-did-activity-differ-from-the-baseline) · [05](#05-solana--initial-fund-movements-and-trading-patterns) · [06](#06-relay--cross-chain-fund-movement) · [07](#07-arbitrum--usdc-aggregation-and-distribution) · [08](#08-bridgers--bitcoin-conversion) · [09](#09-bitcoin--final-consolidation) · [10](#10-incident-timeline) · [11](#11-research--verification) · [12](#12-research-limitations) · [13](#13-conclusion) · [14](#14-references)
-
 ---
 
 ## 01. Incident Overview
@@ -280,30 +276,88 @@ The entire final balance is therefore not attributed to direct losses in the Ans
 
 ## 10. Incident Timeline
 
-1. **November 24 — Initial fund movements** — External report and own observations
-
-   Existing USDC began moving to an external address.
-2. **November 24, morning — Large-scale token sales** — Trading behavior analysis
-
-   Concentrated selling and asset movements differed from the prior observed trading pattern.
-3. **November 24 — Relay bridge movements** — Cross-chain research
-
-   SOL and USDC moved via Relay toward the Arbitrum aggregation address.
-4. **November 24 — Public incident reporting** — Lookonchain · Ansem · CoinDesk
-
-   Unusual activity was reported publicly and Ansem stated that his wallet may have been compromised.
-5. **November 24, evening — Bridgers swaps** — 14 Swap events
-
-   Approximately 2.566 million USDC was associated with Bitcoin swap requests.
-6. **November 24–25 — Bitcoin payouts and consolidation** — UTXO tracing
-
-   Funds paid to four BTC recipient addresses converged at one consolidation address.
-7. **November 27 — PublicAML follow-up report** — External investigation
-
-   PublicAML reported the Bitcoin consolidation route and a balance of approximately 43.87 BTC.
-8. **December 2 — Own follow-up verification** — Bitquery MCP · Mempool.space · Python
-
-   Swap events, BTC payout outputs, address-level correspondence and final balance were re-examined.
+<table>
+<tr>
+<td width="155" valign="top">
+<strong>November 24</strong>
+</td>
+<td>
+<strong>Initial fund movements</strong><br>
+Existing USDC began moving to an external address.<br>
+<sub>External report and own observations</sub>
+</td>
+</tr>
+<tr>
+<td width="155" valign="top">
+<strong>November 24, morning</strong>
+</td>
+<td>
+<strong>Large-scale token sales</strong><br>
+Concentrated selling and asset movements differed from the prior observed trading pattern.<br>
+<sub>Trading behavior analysis</sub>
+</td>
+</tr>
+<tr>
+<td width="155" valign="top">
+<strong>November 24</strong>
+</td>
+<td>
+<strong>Relay bridge movements</strong><br>
+SOL and USDC moved via Relay toward the Arbitrum aggregation address.<br>
+<sub>Cross-chain research</sub>
+</td>
+</tr>
+<tr>
+<td width="155" valign="top">
+<strong>November 24</strong>
+</td>
+<td>
+<strong>Public incident reporting</strong><br>
+Unusual activity was reported publicly and Ansem stated that his wallet may have been compromised.<br>
+<sub>Lookonchain · Ansem · CoinDesk</sub>
+</td>
+</tr>
+<tr>
+<td width="155" valign="top">
+<strong>November 24, evening</strong>
+</td>
+<td>
+<strong>Bridgers swaps</strong><br>
+Approximately 2.566 million USDC was associated with Bitcoin swap requests.<br>
+<sub>14 Swap events</sub>
+</td>
+</tr>
+<tr>
+<td width="155" valign="top">
+<strong>November 24–25</strong>
+</td>
+<td>
+<strong>Bitcoin payouts and consolidation</strong><br>
+Funds paid to four BTC recipient addresses converged at one consolidation address.<br>
+<sub>UTXO tracing</sub>
+</td>
+</tr>
+<tr>
+<td width="155" valign="top">
+<strong>November 27</strong>
+</td>
+<td>
+<strong>PublicAML follow-up report</strong><br>
+PublicAML reported the Bitcoin consolidation route and a balance of approximately 43.87 BTC.<br>
+<sub>External investigation</sub>
+</td>
+</tr>
+<tr>
+<td width="155" valign="top">
+<strong>December 2</strong>
+</td>
+<td>
+<strong>Own follow-up verification</strong><br>
+Swap events, BTC payout outputs, address-level correspondence and final balance were re-examined.<br>
+<sub>Bitquery MCP · Mempool.space · Python</sub>
+</td>
+</tr>
+</table>
 
 ---
 
